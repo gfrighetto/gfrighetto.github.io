@@ -1,0 +1,13 @@
+name: "gfrighetto-website"
+navbar:
+  title: "Giovanni Frighetto"
+left:
+  - text: "Home"
+href: index.html
+right: 
+  - icon: fa-envelope fa-lg
+# href: mailto:<frighetto.giovanni@gmail.com>
+# href: http://github.com/gfrighetto/
+#   output:
+#   html_document:
+#   theme: darkly
