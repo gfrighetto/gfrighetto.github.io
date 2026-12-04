@@ -1,0 +1,96 @@
+---
+title: "Giovanni Frighetto"
+subtitle: "Assistant Project Scientist · UCLA"
+image: files/GF_photo_web.jpg
+pagetitle: "Giovanni Frighetto"
+description: "Systems neuroscientist at UCLA studying how the fly brain turns vision into action, and action back into vision, and bringing these insights into NeuroAI."
+body-classes: home hero-page
+about:
+  id: about-block
+  template: trestles
+  image-shape: round
+  image-width: 14em
+  links:
+    - icon: envelope-fill
+      text: Email
+      href: mailto:frighetto.giovanni@gmail.com
+    - icon: mortarboard-fill
+      text: Scholar
+      href: https://scholar.google.it/citations?user=dNsrvQUAAAAJ&hl=en
+    - icon: github
+      text: GitHub
+      href: https://github.com/gfrighetto
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/giovanni-frighetto-986a05393/
+---
+
+```{=html}
+<section class="home-hero">
+  <video class="hero-bg" autoplay muted loop playsinline aria-hidden="true" poster="files/buridan.webp">
+    <source src="files/buridan.mp4" type="video/mp4">
+  </video>
+  <div class="hero-inner">
+    <div class="home-hero-text">
+      <p class="eyebrow">Systems neuroscience · NeuroAI</p>
+      <h1>Seeing to act, acting to see: neural circuits for visuomotor control</h1>
+      <p class="lead">How the fly brain turns vision into action, and action back into vision.</p>
+      <div class="hero-actions">
+        <a class="btn hero-btn" href="research.html">Explore my research →</a>
+        <a class="btn hero-btn hero-btn-ghost" href="publications.html">Publications</a>
+      </div>
+    </div>
+    <div class="home-hero-media">
+      <div class="arena">
+        <video autoplay muted loop playsinline poster="files/buridan.webp" aria-label="Fly walking in a Buridan's paradigm">
+          <source src="files/buridan.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="arena-caption">Fly walking in a Buridan's paradigm</p>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#about-block" aria-label="Scroll to about"><span></span></a>
+</section>
+```
+
+::: {#about-block}
+
+Every time an animal moves, it changes what it sees, and what it sees changes how it moves. I'm a neuroscientist who studies this loop in the fruit fly: how vision drives action, and action shapes vision.
+
+To tackle it, I take an integrative approach that spans scales, from genetic and molecular manipulations to connectomics and all-optical circuit interrogation to behavior. I build many of my own tools, because I love coding and tinkering, figuring out how things work, and occasionally pretending to be an electrical engineer. My research has been supported by an NIH-NEI K99/R00 award and published in *Nature*, *Current Biology*, and *eLife*.
+
+Now I'm bringing these insights into NeuroAI: building biologically inspired models, designing control systems for attention and action selection, and helping develop the next generation of intelligent machines. Small brains solve hard problems elegantly, and I think AI has a lot to learn from them.
+
+:::
+
+::: {.grid .info-grid}
+
+::: {.g-col-12 .g-col-md-4 .info-card}
+### Research interests
+
+- Attention and action selection
+- Feature detection and visuomotor transformations 
+- Connectome-constrained circuit models
+- Machine learning for behavioral and neural data
+:::
+
+::: {.g-col-12 .g-col-md-4 .info-card}
+### Education
+
+**PhD** · *Psychological Sciences* · University of Padova, 2020
+
+**MS** · *Neuroscience and Neuropsychological Rehabilitation* · University of Padova, 2015
+
+**BS** · *Psychological Sciences and Techniques* · University of Verona, 2013
+:::
+
+::: {.g-col-12 .g-col-md-4 .info-card}
+### News
+
+- **2026** · *Electrical synapses mediate visual orientation behavior* published in [*Current Biology*](https://doi.org/10.1016/j.cub.2026.09.060).
+- **2026** · Started as Assistant Project Scientist in the [Frye Lab](https://sites.lifesci.ucla.edu/ibp-frye/people/) at UCLA.
+- **2025** · Received the NIH-NEI K99/R00 Pathway to Independence Award ([NIH RePORTER](https://reporter.nih.gov/search/NWOoYsKp50K3ghrwI3dPGw/project-details/11258009)).
+- **2025** · *Molecular gradients shape synaptic specificity of a visuomotor transformation* published in [*Nature*](https://doi.org/10.1038/s41586-025-09037-4).
+:::
+
+:::

@@ -1,0 +1,11 @@
+/*-- scss:defaults --*/
+$primary: #8BB8E8;
+$link-color: $primary;
+$navbar-bg: #1b1b1f;
+$navbar-fg: #e6e6e6;
+$navbar-hl: $primary;
+$body-bg: #141417;
+$footer-fg: #a3a8b0;
+
+/*-- scss:rules --*/
+.navbar { border-bottom: 1px solid rgba(255,255,255,.08); }

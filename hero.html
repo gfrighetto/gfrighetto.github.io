@@ -1,0 +1,47 @@
+<script>
+// Full-width hero banners (home, research): slide the banner under the fixed navbar
+// and switch the navbar from transparent to solid once the banner is scrolled past.
+(function () {
+  var hdr = document.getElementById('quarto-header');
+  var hero = document.querySelector('.home-hero');
+  if (!hdr || !hero) return;
+  function fit() { document.documentElement.style.setProperty('--hdr', hdr.offsetHeight + 'px'); }
+  function onScroll() {
+    document.body.classList.toggle('scrolled', window.scrollY > hero.offsetHeight - hdr.offsetHeight - 10);
+  }
+  fit(); onScroll();
+  window.addEventListener('resize', function () { fit(); onScroll(); });
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+
+// Brain fade-in: start each image's 3 s fade only once it has loaded (see custom.scss).
+(function () {
+  document.querySelectorAll('.card-img-top > img[src*="brain_"], .page-hero > img[src*="brain_"]').forEach(function (img) {
+    function go() { img.classList.add('brain-go'); }
+    if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
+    img.addEventListener('error', go, { once: true });
+  });
+})();
+
+// Coming back with the Back button restores the page from the browser's cache.
+// Safari can then leave autoplay videos frozen (sometimes without marking them paused).
+// On a restore: nudge each video to play, and only if it still hasn't moved after a
+// moment, reload it as a last resort.
+(function () {
+  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    document.querySelectorAll('video[autoplay]').forEach(function (v) {
+      var t0 = v.currentTime;
+      play(v);
+      setTimeout(function () {
+        if (v.currentTime === t0) { v.load(); play(v); }
+      }, 700);
+    });
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) return;
+    document.querySelectorAll('video[autoplay]').forEach(function (v) { if (v.paused) play(v); });
+  });
+})();
+</script>

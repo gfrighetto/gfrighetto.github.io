@@ -1,0 +1,61 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    # only web-ready media is published (originals like .gif/.tif stay local)
+    - files/*.mp4
+    - files/*.webp
+    - files/*.jpg
+    - files/*-192.png
+
+website:
+  title: "Giovanni Frighetto"
+  site-url: https://gfrighetto.github.io
+  description: "Giovanni Frighetto, systems neuroscientist at UCLA studying how the fly brain turns vision into action, and action back into vision."
+  favicon: files/gf_logo-192.png
+  # link previews (LinkedIn, Slack, X, ...): pages without their own image use this card
+  image: files/social-card.jpg
+  open-graph: true
+  twitter-card:
+    card-style: summary_large_image
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: research.qmd
+        text: Research
+      - href: publications.qmd
+        text: Publications
+      - href: cv.qmd
+        text: CV
+    right:
+      - icon: envelope-fill
+        href: mailto:frighetto.giovanni@gmail.com
+        aria-label: Email
+      - icon: mortarboard-fill
+        href: https://scholar.google.it/citations?user=dNsrvQUAAAAJ&hl=en
+        aria-label: Google Scholar
+      - icon: github
+        href: https://github.com/gfrighetto
+        aria-label: GitHub
+      - icon: linkedin
+        href: https://www.linkedin.com/in/giovanni-frighetto-986a05393/
+        aria-label: LinkedIn
+  page-footer:
+    left: "© 2026 Giovanni Frighetto · All rights reserved"
+    right: "Built with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, custom.scss]
+      dark: [darkly, custom.scss, custom-dark.scss]
+    grid:
+      body-width: 1200px
+      margin-width: 120px
+      sidebar-width: 120px
+    include-in-header: intro-once.html
+    include-after-body: hero.html
+    toc: false
+    smooth-scroll: true
+    link-external-newwindow: true

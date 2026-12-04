@@ -1,4 +1,23 @@
+# Editor / OS
+.DS_Store
+.claude
+
+# R / RStudio
 .Rproj.user
 .Rhistory
 .RData
 .Ruserdata
+
+# Quarto (the site is built by the GitHub Action, so the output isn't committed)
+_freeze/
+/_site/
+/docs/
+**/*.quarto_ipynb
+
+# Large originals (compressed copies live in files/)
+*.gif
+*.tif
+files/gf_logo.png
+files/rigid_tether.png
+
+/.quarto/

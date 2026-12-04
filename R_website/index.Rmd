@@ -1,7 +1,0 @@
----
-title: "Giovanni Frighetto"
----
-
-This is John.
-
-<img src="files/GF_photo.jpg" style="width:50%">

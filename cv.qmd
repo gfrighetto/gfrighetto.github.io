@@ -1,0 +1,85 @@
+---
+title: "Curriculum Vitae"
+---
+
+# **Profile**
+<!-- \vspace{-5pt} -->
+
+Systems neuroscientist with 10+ years of experience studying the two-way loop between vision and action in compact neural circuits. I combine whole-brain connectomics, two-photon imaging, holographic optogenetics, genetic circuit manipulation, and quantitative behavior, and I build custom computer-vision and statistical pipelines to analyze them. NIH-NEI K99/R00 awardee with publications in *Nature*, *Current Biology*, and *eLife*. Now moving into NeuroAI: connectome-constrained models, biologically inspired attention and action selection, and machine learning for behavioral and neural data.
+
+# **Skills**
+<!-- \vspace{-5pt} -->
+
+* **Machine learning & computer vision:** custom video-tracking algorithms (animal heading/gaze); markerless pose estimation (DeepLabCut); PyTorch (working knowledge, in active training)
+* **Statistics & modeling:** generalized linear mixed models (GLMMs), structural equation models (SEMs), Bayesian statistics, circuit models, time-series analysis of neuronal and behavioral data
+* **Programming:** R, MATLAB, Python, C++ basics (for Arduino), and Git
+* **Neural data:** two-photon calcium imaging, scanless holographic optogenetics, connectomics (whole-brain synaptic wiring data), single-cell RNA-seq, chemogenetics, and high-throughput behavioral assays
+* **Communication & leadership:** NIH grant writing (funded K99/R00), peer review for Nature and Current Biology, mentoring of 17 trainees, cross-disciplinary collaboration
+
+# **Experience**
+<!-- \vspace{-5pt} -->
+
+**University of California, Los Angeles**, Dept. of Integrative Biology and Physiology (Frye Lab)   
+
+*Assistant Project Scientist and NIH-NEI K99/R00 Awardee*, Feb 2026 -- present  
+
+*Postdoctoral Scholar*, Feb 2020 -- Jan 2026  
+
+* Developed a computer-vision algorithm that tracks fly head and body angles from video with 20 ms latency, enabling closed-loop live tracking and replacing manual scoring of the head location (>500 flies, >5 hours of video; 20× faster than manual scoring) 
+* Showed that electrical synapses drive visual orientation behavior by integrating connectome analysis, transcriptomics, all-optical interrogation, and behavior (first author, *Current Biology* 2026)
+* Identified, characterized, and developed a physiologically inspired integrate-and-fire model for saccadic object tracking based on columnar neurons (first author, *eLife* 2023)
+* Contributed to a multi-lab study (UCLA, Columbia, Drexel, and Brandeis Universities) showing that molecular gradients set synaptic specificity of a visuomotor transformation (co-author, *Nature* 2025); built the MATLAB GUI for mapping single-neuron visual receptive fields used to test its functional predictions
+* Won an NIH-NEI K99/R00 Pathway to Independence Award (2025) and the UCLA Sue Bodine Postdoctoral Award (2022)
+* Mentored 7 students in experimental design, coding, and data analysis
+
+**University of Padova, Italy**, Depts. of Biomedical Sciences and General Psychology   
+
+*PhD Researcher*, Sep 2016 -- Jan 2020  
+
+* Developed a system for closed-loop live tracking of a single freely walking fly and visual and/or optogenetic stimulation
+* Designed a behavioral paradigm showing action-based attention (selection for action) in *Drosophila* (first author, *Journal of Neurophysiology* 2019)
+* Built a virtual-reality navigation assay to study place learning driven by relief from bitter taste (co-first author, *Behavioural Brain Research* 2020)
+* Co-supervised 10 thesis students and taught lab and lecture classes on model organisms in the Cognitive Neuroscience of Action course
+
+**Paris-Saclay Institute of Neuroscience (CNRS), France**
+
+*Visiting PhD Researcher*, Apr -- Oct 2018   
+
+* Built a tracking system for a fly walking on a treadmill during bioluminescent calcium imaging
+* Characterized dopamine modulation of central-complex (ellipsoid body) neurons, linking fly action selection to the mammalian basal ganglia (first author, *Frontiers in Physiology* 2022)
+
+*Earlier*: research internships in sleep and circadian rhythms (University of Padova, 2014 -- 2016) and in action perception (University of Verona, 2012 -- 2013)  
+
+# **Selected Publications**
+<!-- \vspace{-5pt} -->
+
+\* Equal contributors
+
+* **Frighetto, G.**, Dombrovski, M., ... Zipursky, L. S., & Frye, M. A. (2026). Electrical synapses mediate visual orientation behavior. *Current Biology*, [https://doi.org/10.1016/j.cub.2026.09.060](https://doi.org/10.1016/j.cub.2026.09.060)
+* Dombrovski, M., Zang, Y.\*, **Frighetto, G.**\*, Vaccari, A.\*, ... Card, G. M., & Zipursky, L. S. (2025). Molecular gradients shape synaptic specificity of a visuomotor transformation. *Nature*, [https://doi.org/10.1038/s41586-025-09037-4](https://doi.org/10.1038/s41586-025-09037-4)
+* **Frighetto, G.**, & Frye, M. A. (2023). Columnar neurons support saccadic bar tracking in *Drosophila*. *eLife*, [https://doi.org/10.7554/eLife.83656](https://doi.org/10.7554/eLife.83656)
+* **Frighetto, G.**, Zordan, M. A., Castiello, U., Megighian, A., & Martin, J-R. (2022). Dopamine modulation of *Drosophila* ellipsoid body neurons, a nod to the mammalian basal ganglia. *Frontiers in Physiology*, [https://doi.org/10.3389/fphys.2022.849142](https://doi.org/10.3389/fphys.2022.849142)
+* Meda, N.\*, **Frighetto, G.**\*, Megighian, A., & Zordan, M. A. (2020). Searching for relief: *Drosophila melanogaster* navigation in a virtual bitter maze. *Behavioural Brain Research*, [https://doi.org/10.1016/j.bbr.2020.112616](https://doi.org/10.1016/j.bbr.2020.112616)
+* **Frighetto, G.**, Zordan, M. A., Castiello, U., & Megighian, A. (2019). Action-based attention in *Drosophila melanogaster*. *Journal of Neurophysiology*, [https://doi.org/10.1152/jn.00164.2019](https://doi.org/10.1152/jn.00164.2019)
+
+# **Education**
+<!-- \vspace{-5pt} -->
+
+* **PhD, Psychological Sciences**, University of Padova, Italy, Jan 2020. *Thesis*: Selection for action in *Drosophila melanogaster*: [http://paduaresearch.cab.unipd.it/12081/](http://paduaresearch.cab.unipd.it/12081/)
+* **MS, Neuroscience and Neuropsychological Rehabilitation**, University of Padova, Oct 2015 (*110/110 cum laude*)
+* **BS, Psychological Sciences and Techniques**, University of Verona, Italy, Mar 2013 (*110/110 cum laude*)
+
+# **Training**
+<!-- \vspace{-5pt} -->
+
+* Machine Learning with Python, UCLA QCB Collaboratory, 2026
+* AI Tools for Research, UCLA QCB Collaboratory, 2026
+
+# **Awards & Service**
+<!-- \vspace{-5pt} -->
+
+* NIH-NEI K99/R00 Pathway to Independence Award (2025); UCLA Sue Bodine Postdoctoral Award (2022)
+* Reviewer: *Nature*, *Current Biology*, *Communications Biology*, *iScience*, *Vision Research*
+* Invited talks: UCLA Synapse to Circuit Seminar (2023); European Student Conference on Behaviour & Cognition (2019)
+* Member: Society for Neuroscience
+

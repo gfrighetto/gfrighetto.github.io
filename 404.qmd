@@ -1,0 +1,8 @@
+---
+title: "Page not found"
+toc: false
+---
+
+Sorry, the page you were looking for doesn't exist. It may have moved, or the address may have a typo.
+
+[← Home](index.qmd){.btn .btn-primary .me-2} [Research](research.qmd){.btn .btn-outline-primary .me-2} [Publications](publications.qmd){.btn .btn-outline-primary}

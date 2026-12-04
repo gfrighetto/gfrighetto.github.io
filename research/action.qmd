@@ -1,0 +1,69 @@
+---
+title: "Action"
+description: "How a small brain selects one action among many and keeps it on course despite distractions."
+image: ../files/brain_action_card.webp
+body-classes: media-page
+open-graph:
+  image: ../files/social-card.jpg
+twitter-card:
+  image: ../files/social-card.jpg
+order: 2
+---
+
+```{=html}
+<section class="page-hero page-hero-light page-hero-right">
+  <img src="../files/brain_action_banner.webp" alt="Half of a fly head containing half of the brain, with pathways from the brain to motor outputs">
+  <div class="page-hero-title">
+    <h1>{{< meta title >}}</h1>
+    <p>{{< meta description >}}</p>
+  </div>
+</section>
+```
+
+## Question
+
+At any moment an animal faces many possible actions, but it can perform only one. Choosing one, and protecting it from competing stimuli until the goal is reached, is known as **selection for action**. In vertebrates, this function is tied to attention, and to the basal ganglia, a well-known network of subcortical nuclei involved in action selection.
+
+This project asks **whether an insect brain filters out competing visual stimuli, and which circuits make it possible**. How does a fly stay committed to a target when a salient distractor appears? Are central-complex neurons needed to maintain goal-directed action? And how do neuromodulators such as dopamine tune these neurons to favor one goal over competing ones?
+
+## Approach
+
+- **Closed-loop behavior in freely walking flies:** live tracking of a single fly, triggering visual and/or optogenetic stimulation in real time based on where the fly is and what it is doing.
+- **Action-interference paradigm:** a modified Buridan's paradigm in which a fly committed to walking toward a visual target is distracted by a competing stimulus that appears abruptly at a set angle.
+- **Circuit manipulation:** optogenetic activation and RNA interference against dopamine receptors, in the E-PG "compass" neurons of the ellipsoid body during the task.
+- **Quantitative modeling:** linear mixed-effects models of trajectories, headings and turning kinematics, compared against simulated paths based solely on the motion direction pathway (optomotor).
+- **In vivo imaging:** bioluminescence calcium imaging of central-complex neurons, combined with pharmacology and receptor knockdown, in flies walking on a treadmill.
+
+## Findings
+
+### Action-based attention in the fly
+
+Wild-type flies walked toward a visual target while a distractor was presented during the action. Flies shifted their trajectory toward the distractor but did not fully commit to it. This pattern suggests that an inhibitory process kept the planned action on course. It was the first evidence in an invertebrate of an inhibitory mechanism affecting the kinematics of an ongoing goal-directed action, and it suggests that action-centered attention may have ancient evolutionary roots.
+
+<span class="ref">**Frighetto G**, Zordan MA, Castiello U, Megighian A (2019). *Journal of Neurophysiology*. [doi:10.1152/jn.00164.2019](https://doi.org/10.1152/jn.00164.2019)</span>
+
+### Dopamine sets focus in the fly's compass
+
+To probe how flies hold on to a goal, I presented distractors at 30° or 60° from the target. Within about 150 ms, flies turned toward the distractor, and the size of the turn scaled with their angular error, the angle between their heading and the distractor. Their paths then reflected different decisions. For near distractors (30°), paths settled between target and distractor. For far distractors (60°), flies split into two groups: most finished heading toward the original target, while the rest switched to the distractor. Neither simple attraction to light nor the optomotor (motion direction) system explained these responses. Instead they pointed to a position-based mechanism that can maintain an internal goal.
+
+I then turned to the **E-PG neurons** of the ellipsoid body, whose single "bump" of activity encodes the fly's heading like a compass needle. I knocked down two dopamine D1-like receptors in these neurons one at a time, with opposite results:
+
+- **Dop1R1 knockdown** made flies more distractible. Their turns toward the distractor tended to be larger, and their heading stayed aligned with it even after it disappeared.
+- **Dop1R2 knockdown** made flies more focused. They made smaller, slower and delayed turns, shifted less toward near distractors, and snapped back toward the original target as soon as the distractor vanished. Optogenetic activation of all E-PG neurons produced the same rebound.
+
+Together, these results suggest that the two receptors work in opposition: Dop1R1 helps keep a goal-directed heading and Dop1R2 helps disengage it. This balance would sharpen the signal-to-noise ratio of the goal representation, much as dopamine does in the vertebrate basal ganglia.
+
+<span class="ref">**Frighetto G** (2020). Selection for action in *Drosophila melanogaster*. PhD thesis, University of Padova. [paduaresearch.cab.unipd.it/12081](http://paduaresearch.cab.unipd.it/12081/)</span>
+
+### Dopamine shapes ellipsoid-body responses
+
+The ellipsoid body of the central complex holds the fly's internal compass and supports goal-directed locomotion. Using in vivo bioluminescence calcium imaging of E-PG, R2 and R5 neurons, we found that **dopamine modulates and shapes their excitatory responses**. Knocking down dopamine D1-like receptors showed that each effect depends on the receptors a given population expresses. These dopaminergic mechanisms, which enhance and stabilize goal-related activity, echo the role of the mammalian basal ganglia in action selection.
+
+<span class="ref">**Frighetto G**, Zordan MA, Castiello U, Megighian A, Martin J-R (2022). *Frontiers in Physiology*. [doi:10.3389/fphys.2022.849142](https://doi.org/10.3389/fphys.2022.849142)</span>
+
+```{=html}
+<nav class="project-nav" aria-label="More research">
+  <a class="project-nav-next project-nav-prev" href="vision.html"><span>Previous project</span>← Vision</a>
+  <a class="project-nav-back" href="../research.html">All research →</a>
+</nav>
+```

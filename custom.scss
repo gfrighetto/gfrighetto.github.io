@@ -1,0 +1,392 @@
+/*-- scss:defaults --*/
+$font-family-sans-serif: "Avenir", "Avenir Next", "Nunito Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+$font-family-base: $font-family-sans-serif;
+$headings-font-family: $font-family-sans-serif;
+$headings-font-weight: 700;
+
+// UCLA-inspired accent
+$primary: #2774AE !default;
+$link-color: $primary !default;
+$navbar-bg: #ffffff !default;
+$navbar-fg: #333333 !default;
+$navbar-hl: $primary !default;
+$footer-bg: transparent;
+// set explicitly: Quarto derives it from $footer-bg and gets an invisible colour for "transparent"
+$footer-fg: #6c757d !default;
+
+/*-- scss:rules --*/
+body { line-height: 1.7; }
+
+.navbar { border-bottom: 1px solid rgba(0,0,0,.06); }
+.navbar-title { font-family: $headings-font-family; font-weight: 600; letter-spacing: .01em; }
+
+
+// ---------- Navbar: always visible (disable hide-on-scroll) ----------
+#quarto-header.headroom,
+#quarto-header.headroom--unpinned { transform: none !important; }
+#quarto-header .navbar { transition: background-color .35s ease, box-shadow .35s ease, border-color .35s ease; }
+body.scrolled #quarto-header .navbar,
+body:not(.hero-page) #quarto-header .navbar { box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+
+// Home: navbar floats transparent over the hero until you scroll past it
+body.hero-page:not(.scrolled) #quarto-header .navbar {
+  background: transparent !important;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  :is(.navbar-title, .nav-link, .nav-link .bi, .bi, .menu-text, .navbar-toggler, .aa-DetachedSearchButton, .aa-SubmitIcon) {
+    color: #fff !important;
+  }
+  .quarto-color-scheme-toggle .bi::before,
+  .navbar-toggler-icon { filter: brightness(0) invert(1); }
+  .navbar-collapse.show, .navbar-collapse.collapsing { background: rgba(10,14,22,.92); border-radius: .6rem; padding: .5rem 1rem; }
+}
+body.hero-page.scrolled #quarto-header .navbar {
+  backdrop-filter: saturate(160%) blur(10px);
+}
+
+// ---------- Home: full-bleed hero that slides under the navbar ----------
+body.hero-page { overflow-x: clip; }
+body.hero-page main.content { margin-top: 0 !important; padding-top: 0 !important; }
+
+.home-hero {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: calc(-1 * var(--hdr, 84px));
+  margin-bottom: 3.5rem;
+  min-height: 100vh;   // fills the whole window (navbar sits on top of it)
+  min-height: 100svh;
+  padding: calc(var(--hdr, 84px) + 2rem) 0 4rem;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  color: #eef2f7;
+  background: #070b12;
+}
+// blurred, enlarged copy of the arena video fills the whole width
+.home-hero .hero-bg {
+  position: absolute; inset: -10%;
+  width: 120%; height: 120%;
+  object-fit: cover;
+  filter: blur(38px) saturate(130%) brightness(.55);
+  z-index: -2;
+}
+// colour wash + fade into the page at the bottom
+.home-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse at 75% 45%, rgba(39,116,174,.35), transparent 60%),
+    linear-gradient(90deg, rgba(5,8,14,.92) 0%, rgba(5,8,14,.55) 55%, rgba(5,8,14,.25) 100%);
+}
+.home-hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; z-index: -1;
+  background: linear-gradient(to bottom, transparent, $body-bg);
+}
+
+.hero-inner {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.home-hero h1 {
+  color: #fff;
+  font-size: clamp(2rem, 4.6vw, 3.8rem);
+  line-height: 1.08;
+  letter-spacing: -.015em;
+  margin: .6rem 0 1.2rem;
+}
+.home-hero .eyebrow {
+  display: inline-block;
+  text-transform: uppercase; letter-spacing: .18em; font-size: .75rem; font-weight: 600;
+  color: #cfe3f7; margin: 0;
+  padding: .35rem .8rem; border: 1px solid rgba(139,184,232,.4); border-radius: 2rem;
+  background: rgba(139,184,232,.08);
+}
+.home-hero .lead { font-size: clamp(1rem, 1.4vw, 1.2rem); color: rgba(238,242,247,.82); max-width: 34rem; margin-bottom: 2rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+.hero-btn {
+  border-radius: 2rem; padding: .65rem 1.5rem; font-weight: 600;
+  background: #fff; color: #0b1220 !important; border: 1px solid #fff;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.hero-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(139,184,232,.35); }
+.hero-btn:not(.hero-btn-ghost):hover { background: transparent; border-color: rgba(255,255,255,.45); color: #fff !important; }
+.hero-btn-ghost { background: transparent; color: #fff !important; border-color: rgba(255,255,255,.45); }
+.hero-btn-ghost:hover { background: #fff; border-color: #fff; color: #0b1220 !important; }
+
+// the sharp arena video, in a plain circle
+.home-hero-media { justify-self: center; width: min(440px, 100%); text-align: center; }
+.arena {
+  position: relative;
+  border-radius: 50%;
+  box-shadow: 0 20px 60px rgba(0,0,0,.55);
+}
+.arena video {
+  display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+  border-radius: 50%; background: #000;
+}
+.arena-caption {
+  margin-top: 1rem; font-size: .8rem; letter-spacing: .06em; color: rgba(238,242,247,.65);
+}
+.arena-caption::before {
+  content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .45rem;
+  border-radius: 50%; background: #ff4d4d; vertical-align: middle;
+  animation: live-blink 1.6s ease-in-out infinite;
+}
+@keyframes live-blink { 50% { opacity: .2; } }
+
+.scroll-cue {
+  position: absolute; left: 50%; bottom: 1.6rem; transform: translateX(-50%);
+  width: 26px; height: 42px; border: 2px solid rgba(255,255,255,.55); border-radius: 14px;
+}
+.scroll-cue span {
+  position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px;
+  border-radius: 2px; background: #fff; animation: cue 1.8s ease-in-out infinite;
+}
+@keyframes cue { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+
+// Headline entrance: one element every 1 s, each fading/rising in over 1 s.
+// Home:  eyebrow 1 s → headline 2 s → subtitle 3 s → buttons 4 s
+// Pages: title 1 s → subtitle 2 s
+$fade-dur: 1s;
+$fade-delay: 1s;    // when the first element starts
+$fade-step: 1s;     // gap between each element starting
+@keyframes head-in {
+  from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  to   { opacity: 1; transform: none;             filter: none; }
+}
+.home-hero .eyebrow,
+.home-hero h1,
+.home-hero .lead,
+.home-hero .hero-actions,
+.page-hero-title h1,
+.page-hero-title p {
+  opacity: 0;
+  animation: head-in $fade-dur cubic-bezier(.2,.7,.2,1) forwards;
+}
+.home-hero .eyebrow                  { animation-delay: $fade-delay; }
+.home-hero h1                        { animation-delay: $fade-delay + $fade-step; }
+.home-hero .lead                     { animation-delay: $fade-delay + 2 * $fade-step; }
+.home-hero .hero-actions             { animation-delay: $fade-delay + 3 * $fade-step; }
+.page-hero-title h1                  { animation-delay: $fade-delay; }
+.page-hero-title p                   { animation-delay: $fade-delay + $fade-step; }
+
+// Coming back to Home during the same visit: show the banner text straight away
+.no-intro .home-hero :is(.eyebrow, h1, .lead, .hero-actions) { animation: none; opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue span, .arena-caption::before { animation: none; }
+  .home-hero .eyebrow, .home-hero h1, .home-hero .lead, .home-hero .hero-actions,
+  .page-hero-title h1, .page-hero-title p { animation: none; opacity: 1; }
+}
+@media (max-width: 767px) {
+  .home-hero { min-height: auto; padding-bottom: 5rem; }
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .home-hero-media { order: -1; width: min(260px, 80%); }
+  .home-hero .lead { margin-left: auto; margin-right: auto; }
+  .hero-actions { justify-content: center; }
+}
+
+body.hero-page #title-block-header,
+body.media-page #title-block-header { display: none; } // the page header carries the title
+
+// Page header image/video (Research page + project pages):
+// same width as the page content (e.g. the Publications list), rounded corners,
+// same proportions on every page, cropped from the bottom so the top stays visible.
+.page-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 21 / 8;
+  min-height: 240px;
+  margin: .5rem 0 2.5rem;
+  border-radius: 1.1rem;
+  overflow: hidden;
+  background: #070b12;
+  isolation: isolate;
+  box-shadow: 0 10px 30px rgba(0,0,0,.12);
+}
+.page-hero > video, .page-hero > img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;            // crop instead of stretching
+  object-position: center top;  // keep the top part of the image
+  border-radius: inherit;
+  z-index: -2;
+}
+// darken the bottom so the title stays readable
+.page-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to bottom, rgba(5,8,14,0) 45%, rgba(5,8,14,.8) 100%);
+}
+.page-hero-title {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 0 clamp(1.1rem, 3vw, 2.2rem) clamp(1rem, 2.5vw, 1.8rem);
+  color: #fff;
+}
+.page-hero-title h1 { color: #fff; margin: 0; font-size: clamp(1.8rem, 4vw, 3.2rem); line-height: 1.1; }
+.page-hero-title p { margin: .4rem 0 0; font-size: clamp(.95rem, 1.3vw, 1.15rem); color: rgba(238,242,247,.88); max-width: 42rem; }
+
+// Project pages: paper reference under each finding
+.ref {
+  display: block; margin: -.2rem 0 1.8rem; padding-left: .8rem;
+  border-left: 3px solid #8BB8E8;
+  font-size: .9rem; color: var(--bs-secondary-color, #6c757d);
+}
+body.media-page main h3 { margin-top: 2rem; }
+
+// Brain fade-in (Research cards + project banners): the head-only picture sits underneath as a
+// background, and the full picture (head + brain) fades in over it in 3 s once loaded.
+// On a page already seen during this visit (html.page-seen) the brain is shown straight away.
+@keyframes brain-in { from { opacity: 0; } to { opacity: 1; } }
+.card-img-top:has(> img[src*="brain_vision_card"]) { background: #fff url("/files/brain_vision_card_head.webp") right center / cover no-repeat; }
+.card-img-top:has(> img[src*="brain_action_card"]) { background: #fff url("/files/brain_action_card_head.webp") left center / cover no-repeat; }
+.page-hero:has(> img[src*="brain_vision_banner"]) { background: #fff url("/files/brain_vision_banner_head.webp") center / cover no-repeat; }
+.page-hero:has(> img[src*="brain_action_banner"]) { background: #fff url("/files/brain_action_banner_head.webp") center / cover no-repeat; }
+html:not(.page-seen) :is(.card-img-top, .page-hero) > img[src*="brain_"] { opacity: 0; }
+html:not(.page-seen) :is(.card-img-top, .page-hero) > img[src*="brain_"].brain-go { animation: brain-in 3s ease forwards; }
+@media (prefers-reduced-motion: reduce) {
+  html:not(.page-seen) :is(.card-img-top, .page-hero) > img[src*="brain_"] { opacity: 1; animation: none; }
+}
+
+// Phones: light banners (Vision/Action) stack the picture above the title, so the text never
+// sits on the drawing. The head-only fade layer is sized to match the picture (21:8, full width).
+@media (max-width: 767.98px) {
+  .page-hero.page-hero-light {
+    display: block; aspect-ratio: auto; min-height: 0; overflow: visible;
+    box-shadow: none; border-radius: 0;
+    background-color: transparent !important;
+    background-size: 100% auto !important; background-position: top center !important;
+  }
+  .page-hero.page-hero-light > img {
+    position: relative; inset: auto; z-index: auto; display: block;
+    width: 100%; height: auto; aspect-ratio: 21 / 8;
+    border-radius: 1.1rem; box-shadow: 0 6px 20px rgba(0,0,0,.10);
+  }
+  .page-hero.page-hero-light .page-hero-title {
+    position: static; padding: 1rem 0 0; text-align: left;
+  }
+  .page-hero.page-hero-light .page-hero-title { color: var(--bs-body-color); }
+  .page-hero.page-hero-light .page-hero-title h1 { color: var(--bs-body-color); }
+  .page-hero.page-hero-light .page-hero-title p { color: var(--bs-secondary-color, #6c757d); margin-left: 0; }
+}
+
+// Research page: short intro between the banner and the project cards
+.research-intro { max-width: 52rem; margin: 0 0 2rem; font-size: 1.08rem; }
+
+// Project pages: previous / next / back row at the end
+.project-nav {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+  margin: 3rem 0 1rem; padding-top: 1.5rem;
+  border-top: 1px solid rgba(127,127,127,.2);
+}
+.project-nav a { text-decoration: none; font-weight: 600; }
+.project-nav-back { color: var(--bs-secondary-color, #6c757d); }
+.project-nav-back:hover { color: $primary; }
+.project-nav-next {
+  display: inline-flex; flex-direction: column; text-align: right;
+  padding: .7rem 1.2rem; border-radius: .8rem;
+  border: 1px solid rgba(127,127,127,.25);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.project-nav-prev { text-align: left; }
+.project-nav-next span { font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--bs-secondary-color, #6c757d); }
+.project-nav-next:hover { transform: translateY(-2px); border-color: $primary; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+
+// Light banners (line drawings on white): no dark fade, dark title text.
+// The half-brain drawings keep their cut edge flush with the frame.
+.page-hero-light { background: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+.page-hero-light::before { display: none; }
+.page-hero-light > img { object-fit: cover; object-position: right center; }
+.page-hero-light .page-hero-title h1 { color: #0b1220; }
+.page-hero-light .page-hero-title p  { color: #3d4757; }
+// title on the right, drawing on the left (Action)
+.page-hero-right > img { object-position: left center; }
+.page-hero-right .page-hero-title { text-align: right; }
+.page-hero-right .page-hero-title p { margin-left: auto; }
+
+// Home: info cards in a row under the bio
+.info-grid { margin-top: 2.5rem; gap: 1.5rem; }
+.info-card {
+  padding: 1.5rem 1.6rem;
+  border-radius: 1rem;
+  background: rgba(127,127,127,.06);
+  border: 1px solid rgba(127,127,127,.15);
+}
+.info-card h3 { margin-top: 0; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .08em; }
+.info-card ul { padding-left: 1.1rem; margin-bottom: 0; }
+.info-card p:last-child { margin-bottom: 0; }
+// about block: give the bio more room beside the photo
+body.home .about-entity { max-width: none; }
+
+// Publications: two columns on wide screens
+@media (min-width: 992px) {
+  .pub-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
+}
+
+// Home: the four link buttons under the photo as a tidy 2 x 2 grid
+body.home .about-entity .about-links {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem;
+  max-width: 15rem; margin-left: auto; margin-right: auto;
+}
+body.home .about-entity .about-links .about-link { margin: 0; justify-content: center; }
+
+// About page photo
+.about-entity img.about-image { box-shadow: 0 8px 30px rgba(0,0,0,.15); }
+
+// Research cards
+.quarto-grid-item.card {
+  border: none;
+  border-radius: .9rem;
+  box-shadow: 0 4px 18px rgba(0,0,0,.08);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.quarto-grid-item.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(0,0,0,.14);
+}
+// identical image boxes on every project card, cropped to fill
+.quarto-grid-item.card { overflow: hidden; }
+$card-img-h: 280px;
+// half-brain cards: Vision (left card) keeps its right edge, Action (right card) its left
+// edge, so the two halves meet across the gap like a split apple
+.quarto-grid-item img[src*="brain_vision"] { object-position: right center !important; }
+.quarto-grid-item img[src*="brain_action"] { object-position: left center !important; }
+.quarto-grid-item .card-img-top {
+  margin: 0; overflow: hidden; background: #070b12;
+  height: $card-img-h !important; max-height: none !important;
+  flex-shrink: 0; // the card is a flex column; don't let it squash the image
+}
+.quarto-grid-item .card-img-top img {
+  width: 100%; height: $card-img-h !important; max-height: none !important;
+  object-fit: cover; object-position: center;
+}
+
+// Publications list
+.pub { margin-bottom: 1.3rem; padding-left: 1rem; border-left: 3px solid $primary; }
+.pub .pub-title { font-weight: 700; display: block; margin: .2rem 0; }
+.pub .pub-year {
+  display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .06em;
+  padding: .1rem .55rem; border-radius: 1rem; color: #fff;
+  // same palette as the home banner: deep navy into UCLA blue
+  background: linear-gradient(90deg, #070b12 0%, #1e3a5f 45%, #2774AE 100%);
+  border: 1px solid rgba(139,184,232,.35);
+}
+.pub .pub-venue { font-style: italic; opacity: .8; }
+// the whole title links to the paper
+.pub .pub-title a { color: inherit; font-weight: inherit; text-decoration: none; background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .25s ease, color .2s ease; }
+.pub .pub-title a:hover { color: $primary; background-size: 100% 1px; }
+// tag linking to the related research project
+.pub .pub-tag a {
+  display: inline-block; margin-left: .5rem; padding: .05rem .55rem; border-radius: 1rem;
+  font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; text-decoration: none;
+  color: $primary; border: 1px solid rgba(127,127,127,.35); vertical-align: .1em;
+}
+.pub .pub-tag a:hover { border-color: $primary; background: rgba(39,116,174,.08); }
+
+.btn-cv { border-radius: 2rem; padding: .5rem 1.4rem; }

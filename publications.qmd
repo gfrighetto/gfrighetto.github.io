@@ -1,0 +1,53 @@
+---
+title: "Selected publications"
+---
+
+Full list on [Google Scholar](https://scholar.google.it/citations?user=dNsrvQUAAAAJ&hl=en). \* Equal contributors. Click a title to open the paper; tags link to the related research project.
+
+<!-- To add a paper, copy one "::: pub" block. Newest first. -->
+
+:::: pub-list
+
+::: pub
+[2026]{.pub-year}
+[[Electrical synapses mediate visual orientation behavior](https://doi.org/10.1016/j.cub.2026.09.060)]{.pub-title}
+**Frighetto G**, Dombrovski M, ... Zipursky LS, Frye MA<br>
+[Current Biology]{.pub-venue} [[Vision](research/vision.qmd)]{.pub-tag}
+:::
+
+::: pub
+[2025]{.pub-year}
+[[Molecular gradients shape synaptic specificity of a visuomotor transformation](https://doi.org/10.1038/s41586-025-09037-4)]{.pub-title}
+Dombrovski M, Zang Y\*, **Frighetto G**\*, Vaccari A\*, ... Card GM, Zipursky LS<br>
+[Nature]{.pub-venue} [[Vision](research/vision.qmd)]{.pub-tag}
+:::
+
+::: pub
+[2023]{.pub-year}
+[[Columnar neurons support saccadic bar tracking in *Drosophila*](https://doi.org/10.7554/eLife.83656)]{.pub-title}
+**Frighetto G**, Frye MA<br>
+[eLife]{.pub-venue} [[Vision](research/vision.qmd)]{.pub-tag}
+:::
+
+::: pub
+[2022]{.pub-year}
+[[Dopamine modulation of *Drosophila* ellipsoid body neurons, a nod to the mammalian basal ganglia](https://doi.org/10.3389/fphys.2022.849142)]{.pub-title}
+**Frighetto G**, Zordan MA, Castiello U, Megighian A, Martin J-R<br>
+[Frontiers in Physiology]{.pub-venue} [[Action](research/action.qmd)]{.pub-tag}
+:::
+
+::: pub
+[2020]{.pub-year}
+[[Searching for relief: *Drosophila melanogaster* navigation in a virtual bitter maze](https://doi.org/10.1016/j.bbr.2020.112616)]{.pub-title}
+Meda N\*, **Frighetto G**\*, Megighian A, Zordan MA<br>
+[Behavioural Brain Research]{.pub-venue}
+:::
+
+::: pub
+[2019]{.pub-year}
+[[Action-based attention in *Drosophila melanogaster*](https://doi.org/10.1152/jn.00164.2019)]{.pub-title}
+**Frighetto G**, Zordan MA, Castiello U, Megighian A<br>
+[Journal of Neurophysiology]{.pub-venue} [[Action](research/action.qmd)]{.pub-tag}
+:::
+
+::::

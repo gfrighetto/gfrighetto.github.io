@@ -1,0 +1,61 @@
+---
+title: "Vision"
+description: "How identified visual neurons turn what a fly sees into a precise movement: escaping a looming threat, or steering toward an object."
+image: ../files/brain_vision_card.webp
+body-classes: media-page
+open-graph:
+  image: ../files/social-card.jpg
+twitter-card:
+  image: ../files/social-card.jpg
+order: 1
+---
+
+```{=html}
+<section class="page-hero page-hero-light">
+  <img src="../files/brain_vision_banner.webp" alt="Half of a fly head containing half of the brain, with visual pathways from the optic lobe into the central brain">
+  <div class="page-hero-title">
+    <h1>{{< meta title >}}</h1>
+    <p>{{< meta description >}}</p>
+  </div>
+</section>
+```
+
+## Question
+
+A flying fly must constantly decide where to look and where to go. A small, dark object can be a landing site worth turning toward, and a rapidly expanding one can be a predator worth escaping. Both decisions start in the optic lobe, where parallel channels of columnar and visual projection neurons extract different features of the scene and route them to the central brain.
+
+This project asks **how specific visual cell types transform an image into a specific motor command**, and how synaptic wiring and transmission type make this transformation possible.
+
+## Approach
+
+- **Quantitative behavior:** rigidly and magnetically tethered flight in a virtual-reality arena, using open- and closed-loop visual stimuli and custom computer-vision tracking of body movements.
+- **Neural recordings:** two-photon calcium imaging of identified neurons while the fly watches the same stimuli that drive behavior.
+- **Circuit manipulation:** genetic silencing, optogenetic and holographic activation, and cell-type-specific knockdown of synaptic genes.
+- **Connectomics and modeling:** chemical synaptic wiring from connectome data and physiologically inspired models of the circuits.
+
+## Findings
+
+### A dedicated channel for tracking objects
+
+Flies follow a moving bar with fast body saccades, while wide-field motion is stabilized by smooth optomotor responses through the well-known T4/T5 motion pathway. We showed that **T3 columnar neurons** respond to the features that trigger tracking saccades in every direction of motion. Silencing them reduces how often flies make tracking saccades, and so does activating all of them at once, suggesting that their sequential activation is what drives tracking. Smooth optomotor steering is unaffected, so object tracking and gaze stabilization run on parallel channels. An integrate-and-fire model built from the T3 physiology captures how this signal could trigger saccades.
+
+<span class="ref">**Frighetto G**, Frye MA (2023). *eLife*. [doi:10.7554/eLife.83656](https://doi.org/10.7554/eLife.83656)</span>
+
+### Electrical synapses for visual orientation
+
+Downstream of T3, we identified the **LC17 visual projection neurons** as the next stage of this orienting pathway. LC17 cells are broadly tuned to visual objects and are needed for flies to track moving bars during flight. Strikingly, this behavior depends on **electrical synapses**. The gap-junction protein ShakB is highly expressed in LC17 dendrites, and knocking it down only in LC17 alters the neurons' visual responses and impairs tracking. We combined connectome analysis, transcriptomics, all-optical interrogation and behavior to reach this result.
+
+<span class="ref">**Frighetto G**, Dombrovski M, … Zipursky LS, Frye MA (2026). *Current Biology*. [doi:10.1016/j.cub.2026.09.060](https://doi.org/10.1016/j.cub.2026.09.060)</span>
+
+### Molecular gradients wire a visuomotor transformation
+
+To escape, a fly must map where a looming threat appears onto the right motor program. **LPLC2 visual projection neurons**, which detect looming, sample different parts of visual space. Along the dorso-ventral axis they express graded levels of cell-recognition molecules that match gradients in their synaptic partners. Dpr13 binding DIP-ε shapes their outputs onto the giant fiber descending neuron, and Beat-VI binding Side-II shapes their inputs from T4/T5 direction-detecting neurons. Gain- and loss-of-function experiments show that these gradients set synapse number and fine-tune perception and escape behavior. In this multi-lab study, I built a tool for online mapping of the receptive fields of single neurons during calcium imaging and, combining it with genetic manipulations, tested the connectome-based functional predictions.
+
+<span class="ref">Dombrovski M, Zang Y\*, **Frighetto G**\*, Vaccari A\*, … Card GM, Zipursky LS (2025). *Nature*. [doi:10.1038/s41586-025-09037-4](https://doi.org/10.1038/s41586-025-09037-4) · \* equal contribution</span>
+
+```{=html}
+<nav class="project-nav" aria-label="More research">
+  <a class="project-nav-back" href="../research.html">← All research</a>
+  <a class="project-nav-next" href="action.html"><span>Next project</span>Action →</a>
+</nav>
+```

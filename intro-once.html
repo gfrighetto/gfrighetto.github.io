@@ -1,0 +1,15 @@
+<script>
+// Play the home-banner fade-in only on the first page of a visit.
+// Runs in <head> (before anything is drawn): if any page of the site was already
+// opened in this browser tab, mark the page so the banner text shows immediately.
+(function () {
+  try {
+    if (sessionStorage.getItem('gf-visited')) document.documentElement.classList.add('no-intro');
+    sessionStorage.setItem('gf-visited', '1');
+    // per page: brain fade-in (Research cards, project banners) only on the first view of each page
+    var k = 'gf-seen:' + location.pathname.replace(/index\.html$/, '');
+    if (sessionStorage.getItem(k)) document.documentElement.classList.add('page-seen');
+    sessionStorage.setItem(k, '1');
+  } catch (e) { /* storage blocked: just play the animation */ }
+})();
+</script>

@@ -1,0 +1,32 @@
+---
+title: "Research"
+description: "Two halves of one loop: how the fly brain turns what it sees into action, and how it keeps that action on course."
+body-classes: media-page
+open-graph:
+  image: files/social-card.jpg
+twitter-card:
+  image: files/social-card.jpg
+listing:
+  contents: research/*.qmd
+  type: grid
+  grid-columns: 2
+  image-height: 280px
+  sort: "order"
+  fields: [image, title, description]
+  categories: false
+---
+
+```{=html}
+<section class="page-hero">
+  <video autoplay muted loop playsinline poster="files/flying.webp" aria-label="Tethered fly in flight">
+    <source src="files/flying.mp4" type="video/mp4">
+  </video>
+  <div class="page-hero-title">
+    <h1>Research</h1>
+  </div>
+</section>
+```
+
+::: research-intro
+Every movement changes what a fly sees, and what it sees changes how it moves. My work follows this loop from both ends. **Vision** asks how identified visual circuits pick out what matters in a scene and turn it into a precise motor command. **Action** asks how the brain selects one of many possible actions and keeps it on course when distractions appear. Like the two halves of the brain below, the two projects meet in the middle.
+:::
