@@ -26,6 +26,63 @@ about:
 ---
 
 ```{=html}
+<!-- Structured data for search engines: who this site is about (not shown on the page) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://gfrighetto.github.io/#person",
+      "name": "Giovanni Frighetto",
+      "url": "https://gfrighetto.github.io/",
+      "image": "https://gfrighetto.github.io/files/GF_photo_web.jpg",
+      "email": "mailto:frighetto.giovanni@gmail.com",
+      "jobTitle": "Assistant Project Scientist",
+      "description": "Systems neuroscientist studying how the fly brain turns vision into action, and action back into vision, and bringing these insights into NeuroAI.",
+      "worksFor": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of California, Los Angeles",
+        "url": "https://www.ucla.edu/",
+        "department": {
+          "@type": "Organization",
+          "name": "Department of Integrative Biology and Physiology"
+        }
+      },
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "University of Padova" },
+        { "@type": "CollegeOrUniversity", "name": "University of Verona" }
+      ],
+      "knowsAbout": [
+        "Systems neuroscience",
+        "NeuroAI",
+        "Visuomotor control",
+        "Drosophila vision",
+        "Action selection",
+        "Connectomics",
+        "Two-photon calcium imaging",
+        "Optogenetics",
+        "Computer vision",
+        "Machine learning"
+      ],
+      "sameAs": [
+        "https://scholar.google.it/citations?user=dNsrvQUAAAAJ",
+        "https://www.linkedin.com/in/giovanni-frighetto-986a05393/",
+        "https://github.com/gfrighetto"
+        "https://orcid.org/0000-0001-7461-3916"
+        "https://www.researchgate.net/profile/Giovanni-Frighetto?ev=hdr_xprf"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://gfrighetto.github.io/#website",
+      "name": "Giovanni Frighetto",
+      "url": "https://gfrighetto.github.io/",
+      "about": { "@id": "https://gfrighetto.github.io/#person" }
+    }
+  ]
+}
+</script>
 <section class="home-hero">
   <video class="hero-bg" autoplay muted loop playsinline aria-hidden="true" poster="files/buridan.webp">
     <source src="files/buridan.mp4" type="video/mp4">
